@@ -86,6 +86,14 @@ button,input,select,textarea{font:inherit;color:inherit}
 .layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:14px;align-items:start}
 .side{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .stage{display:grid;gap:14px;min-width:0}
+/* two-column layout: the side panel stays in view and scrolls on its own, so the drawing does not move away */
+@media (min-width:901px){
+  .side{position:sticky;top:12px;display:flex;flex-direction:column;max-height:calc(100vh - 24px)}
+  .side>.tabs{flex:none}
+  .side>.pane{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .side>.pane::-webkit-scrollbar{width:8px}
+  .side>.pane::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+}
 @media (max-width:900px){
   .layout{grid-template-columns:minmax(0,1fr)}
   .stage{order:-1}
@@ -2997,10 +3005,11 @@ if (typeof module !== 'undefined') module.exports = SSA;
   const DEF_SET = { kh: 0, kv: 0, gw: 9.81, cos2: false, nCol: 60, nState: 80, nSub: 4, dmin: 1, convex: true, noBoundary: true, tol: 0.0001, maxIter: 30, F0: 2, Freq: 1.5, useF0: false, f0type: 'pwri', unitG: 'kN', unitC: 'kPa', reinfMode: 'active', compare: true, compareLoad: true, method: 'janbu', optimize: true, tcOn: false, tcMode: 'auto', tcDepth: null, tcWater: false };
   const TF = 9.80665;
   /* ---------- version ---------- */
-  const SSA_VERSION = '2.11.0', SSA_DATE = '2026-11-25';
+  const SSA_VERSION = '2.11.1', SSA_DATE = '2026-12-03';
   const verStr = () => L(`v${SSA_VERSION}（${SSA_DATE}）`, `v${SSA_VERSION} (${SSA_DATE})`, `v${SSA_VERSION}（${SSA_DATE}）`);
   // [version, date, zh, en, ja]
   const VERSIONS = [
+    ['2.11.1', '2026-12-03', '左側選單改為獨立捲動並固定在畫面上，往下捲動選單時剖面圖不再跟著移出畫面。', 'The side panel now scrolls on its own and stays in view, so the drawing no longer scrolls away while you move down the panel.', '左側のパネルを独立してスクロールし画面内に固定。パネルを下へスクロールしても断面図が画面外へ移動しません。'],
     ['2.11.0', '2026-11-25', '新增「時序」頁：在剖面上設定觀測井，匯入水位與雨量時序（CSV），逐時計算安全係數 Fs(t)；結果以雨量、水位、Fs 三段時間圖呈現，可拖曳時間軸在剖面圖檢視各時刻的水位線與控制滑動面，並匯出 CSV 與 SVG。附虛擬示範資料。', 'New Wells tab: place observation wells on the section, import water-level and rainfall records (CSV) and compute the factor of safety Fs(t) at every time. Results are shown as rainfall, water-level and Fs charts with a time slider that shows the water line and governing slip surface on the drawing; CSV and SVG export. Synthetic demo data included.', '「時系列」タブを追加：断面上に観測井を設定し、水位・雨量の時系列（CSV）を読み込んで各時刻の安全率 Fs(t) を計算。雨量・水位・Fs の時系列グラフで表示し、タイムスライダーで各時刻の水位線と支配すべり面を断面図に表示。CSV・SVG で出力。仮想デモデータ付き。'],
     ['2.10.3', '2026-11-03', '滑動體面積的單位由 m²/m 更正為 m²（剖面面積），結果與計算書同步修正。', 'The unit of the sliding mass area is corrected from m²/m to m² (area in the section), in the results and the report.', 'すべり土塊の面積の単位を m²/m から m²（断面積）に修正し、結果と計算書に反映。'],
     ['2.10.2', '2026-11-01', '使用手冊新增英文版與日文版；頁首與頁面下方加入教學影片與三種語言的手冊連結；日文介面新增的載重改用日文名稱。', 'User manual now also in English and Japanese; tutorial videos and manual links in all three languages added to the header and further down the page; new loads get Japanese names in the Japanese interface.', 'ユーザーマニュアルに英語版と日本語版を追加。ヘッダーとページ下部に解説動画と 3 言語のマニュアルへのリンクを追加。日本語画面で追加した荷重の名前を日本語に。'],
@@ -4697,6 +4706,10 @@ if (typeof module !== 'undefined') module.exports = SSA;
     });
     let rt = 0;
     new ResizeObserver(() => { cancelAnimationFrame(rt); rt = requestAnimationFrame(draw); }).observe($('.canvas-wrap'));
+    // keep the whole side panel inside the window while the page header is still visible
+    const side = $('.side');
+    const fitSide = () => { if (innerWidth <= 900) { side.style.maxHeight = ''; return; } side.style.maxHeight = Math.max(240, innerHeight - Math.max(12, side.getBoundingClientRect().top) - 12) + 'px'; };
+    addEventListener('scroll', fitSide, { passive: true }); addEventListener('resize', fitSide); fitSide();
   }
   // model JSON; the long well records are appended on one line so the file stays compact
   function modelJSON() {

@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software, please cite the paper below."
 title: "SSA Slope Stability Analysis (web edition)"
 type: software
-version: "2.11.0"
-date-released: "2026-11-25"
+version: "2.11.1"
+date-released: "2026-12-03"
 authors:
   - family-names: Chen
     given-names: Chen-Yu

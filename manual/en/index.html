@@ -9,7 +9,7 @@
 </head>
 <body>
 <!-- program version this manual describes; checked against ../../index.html SSA_VERSION at build time -->
-<div id="meta" data-ssa-version="2.11.0" data-ssa-date="2026-11-25" data-manual-version="1.2" hidden></div>
+<div id="meta" data-ssa-version="2.11.1" data-ssa-date="2026-12-03" data-manual-version="1.3" hidden></div>
 
 <header class="cover" id="cover">
   <div class="cover-top"><span class="mark">SSA</span><span class="cover-kicker">Slope Stability Analysis</span></div>
@@ -17,8 +17,8 @@
   <p class="cover-sub">From your first slope to a complete check report</p>
   <img class="cover-img" src="img/07-board-global.png" alt="Tutorial case: critical slip surface with soil nails and a retaining wall at the toe">
   <dl class="cover-meta">
-    <dt>Program version</dt><dd><span class="v-ssa">v2.11.0</span> (<span class="v-date">2026-11-25</span>)</dd>
-    <dt>Manual version</dt><dd><span class="v-man">1.2</span></dd>
+    <dt>Program version</dt><dd><span class="v-ssa">v2.11.1</span> (<span class="v-date">2026-12-03</span>)</dd>
+    <dt>Manual version</dt><dd><span class="v-man">1.3</span></dd>
     <dt>Developer</dt><dd>Chen-Yu Chen (陳振宇)</dd>
     <dt>Contact</dt><dd><a href="mailto:cychen59@gmail.com">cychen59@gmail.com</a></dd>
     <dt>Web app</dt><dd><a href="https://cychen59.github.io/ssa-slope-stability/?lang=en">cychen59.github.io/ssa-slope-stability</a></dd>
@@ -91,7 +91,7 @@
 <thead><tr><th>No.</th><th>Area</th><th>Purpose</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>Top buttons</td><td>Undo (Ctrl+Z), Load example, this user manual, Theory, language switch.</td></tr>
-<tr><td>2</td><td>Tabs</td><td>Profile, Soils, Loads, Reinf., Walls, Settings, Check, Wells, Help. Data is entered roughly in this order.</td></tr>
+<tr><td>2</td><td>Tabs</td><td>Profile, Soils, Loads, Reinf., Walls, Settings, Check, Wells, Help. Data is entered roughly in this order. A long panel scrolls on its own, so the drawing stays in view.</td></tr>
 <tr><td>3</td><td>Toolbar</td><td>Drag, add or delete points on the drawing, snap spacing, show slices or search nodes, fit to window.</td></tr>
 <tr><td>4</td><td>Profile drawing</td><td>Shows terrain, layers, water, loads, reinforcement and slip surfaces live, and can be edited with the mouse.</td></tr>
 <tr><td>5</td><td>Calculation buttons</td><td>“Find critical slip surface” runs the automatic search; “Check specified surface” evaluates only the surface you specified.</td></tr>
@@ -737,7 +737,7 @@
 </ul>
 <h3>16.3 Verification report</h3>
 <figure class="mid"><img src="img/16-verify.png" alt="Verification report"><figcaption>Result of the verification report on the Help tab</figcaption></figure>
-<p><b>Run verification</b> on the Help tab recomputes every verification problem in your browser with the current calculation core: closed-form solutions, Fredlund and Krahn, the ACADS benchmarks, ponded water and tension cracks, piezometric lines, reinforcement members, steel pipe pile examples and retaining wall external stability. It lists the reference value, this tool's result, the difference and pass or fail, and takes about three minutes. The result can be downloaded as Word or printed to PDF as program verification documentation for design review. In v2.11.0 all 146 checks pass.</p>
+<p><b>Run verification</b> on the Help tab recomputes every verification problem in your browser with the current calculation core: closed-form solutions, Fredlund and Krahn, the ACADS benchmarks, ponded water and tension cracks, piezometric lines, reinforcement members, steel pipe pile examples and retaining wall external stability. It lists the reference value, this tool's result, the difference and pass or fail, and takes about three minutes. The result can be downloaded as Word or printed to PDF as program verification documentation for design review. In v2.11.1 all 146 checks pass.</p>
 <h3>16.4 Versions and languages</h3>
 <p>The program version appears next to the page title, in reports and in saved files. The version history on the Help tab lists the changes in each version. The cover of this manual states the program version it describes, and the manual is revised when the program gains features.</p>
 <p>The buttons at the top right switch between 中文, English and 日本語, and reports are produced in the current language. This manual is also available in <a href="../">Chinese</a> and <a href="../ja/">Japanese</a>.</p>
@@ -893,7 +893,7 @@
 </section>
 
 </main>
-<footer class="docfoot screen-only"><p>SSA Slope Stability Analysis User Manual <span class="v-man">1.2</span> · Program <span class="v-ssa">v2.11.0</span> · Chen-Yu Chen <a href="mailto:cychen59@gmail.com">cychen59@gmail.com</a></p></footer>
+<footer class="docfoot screen-only"><p>SSA Slope Stability Analysis User Manual <span class="v-man">1.3</span> · Program <span class="v-ssa">v2.11.1</span> · Chen-Yu Chen <a href="mailto:cychen59@gmail.com">cychen59@gmail.com</a></p></footer>
 <script src="../manual.js"></script>
 </body>
 </html>
